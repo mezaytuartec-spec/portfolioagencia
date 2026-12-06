@@ -11,7 +11,7 @@
   const UI = {
     es: {
       nav_cta: "Escríbenos", btn_work: "Ver trabajos", btn_contact: "Contactar",
-      work_h2: "Algunos trabajos", h_long: "Videos largos", tab_long: "Largos", tab_short: "Shorts",
+      work_h2: "Algunos trabajos", fmt_short: "Short", fmt_long: "Video largo", h_long: "Videos largos", tab_long: "Largos", tab_short: "Shorts",
       cta_h2: "¿Tienes un proyecto?", cta_p: "Escríbenos por el medio que te quede más cómodo.",
       write: "Escribir", open_profile: "Abrir perfil", copy: "Copiar usuario", copied: "Usuario de Discord copiado",
       foot_l: "© 2026",
@@ -20,7 +20,7 @@
     },
     en: {
       nav_cta: "Message us", btn_work: "See our work", btn_contact: "Get in touch",
-      work_h2: "Some of our work", h_long: "Long videos", tab_long: "Long videos", tab_short: "Shorts",
+      work_h2: "Some of our work", fmt_short: "Short", fmt_long: "Long video", h_long: "Long videos", tab_long: "Long videos", tab_short: "Shorts",
       cta_h2: "Got a project?", cta_p: "Message us on whichever is easiest for you.",
       write: "Write", open_profile: "Open profile", copy: "Copy username", copied: "Discord username copied",
       foot_l: "© 2026",
@@ -55,6 +55,7 @@
   function card(v, w, h) {
     return `<button class="card" data-idx="${V.indexOf(v)}" style="${h ? "height:" + h + "px;" : ""}flex:${w} 1 0" aria-label="${v.title}">
       <img src="${v.poster}" alt="" decoding="async" style="object-position:50% ${natural(v) < 1 ? 25 : 50}%">
+      <span class="fmt">${txt(v.format === "long" ? "fmt_long" : "fmt_short")} · ${ratioOf(v).replace("/", ":")}</span>
       <span class="play">${PLAY}</span>
       <span class="info"><span class="ttl">${v.title}</span><span class="tag">${loc(v.tag)}</span></span>
     </button>`;

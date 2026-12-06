@@ -34,9 +34,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- botones / links ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; font-size: 17px; padding: 12px 24px; border-radius: 99px; background: var(--blue); color: #fff; transition: background .2s; }
 .btn:hover { background: var(--blue-h); }
-.tlink { color: var(--link); font-size: 19px; display: inline-flex; align-items: center; gap: 4px; }
-.tlink:hover { text-decoration: underline; }
-.tlink::after { content: "›"; font-size: 1.15em; line-height: 1; }
+/* botón de contacto con efecto de capas (azul) */
+.fx { position: relative; display: inline-block; }
+.fx-face { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 26px; border-radius: 99px; border: 2px solid var(--blue); background: linear-gradient(90deg, #f2f8ff, #e8f2ff); color: var(--tx); font-size: 17px; font-weight: 500; transition: transform .3s; }
+.fx-back { position: absolute; inset: 0; z-index: 0; border-radius: 99px; transition: transform .3s, box-shadow .3s; }
+.fx:hover .fx-face, .fx:hover .fx-back { transform: translate(-10px, -10px); }
+.fx:hover .fx-back { box-shadow: 5px 5px #0a5cb8, 10px 10px #3d8fe8, 15px 15px #8ec2f7; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -69,6 +72,7 @@ h2 { font-size: clamp(32px, 4.8vw, 56px); font-weight: 600; letter-spacing: -.03
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .card:hover img { transform: scale(1.04); }
 .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .62) 0, rgba(0, 0, 0, 0) 38%); pointer-events: none; }
+.fmt { position: absolute; z-index: 2; top: clamp(10px, 1.1vw, 18px); left: clamp(10px, 1.1vw, 18px); padding: 5px 11px; border-radius: 99px; background: rgba(0, 0, 0, .5); color: #fff; font-size: clamp(11px, .85vw, 14px); font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 .play { position: absolute; z-index: 2; top: 50%; left: 50%; width: clamp(48px, 4vw, 68px); height: clamp(48px, 4vw, 68px); margin: calc(clamp(48px, 4vw, 68px) / -2) 0 0 calc(clamp(48px, 4vw, 68px) / -2); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .88); color: var(--tx); box-shadow: 0 4px 16px rgba(0, 0, 0, .3); transition: transform .25s; }
 .card:hover .play { transform: scale(1.08); }
 .play svg { width: 38%; height: 38%; margin-left: 2px; }
