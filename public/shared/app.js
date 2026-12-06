@@ -14,7 +14,7 @@
       work_h2: "Algunos trabajos", h_long: "Videos largos", tab_long: "Largos", tab_short: "Shorts",
       cta_h2: "¿Tienes un proyecto?", cta_p: "Escríbenos por el medio que te quede más cómodo.",
       write: "Escribir", open_profile: "Abrir perfil", copy: "Copiar usuario", copied: "Usuario de Discord copiado", watch: "Ver en YouTube ↗",
-      foot_l: "© 2026", foot_r: "Los videos pertenecen a sus respectivos creadores.",
+      foot_l: "© 2026",
       wa_msg: "Hola, vi tu portfolio y me interesa trabajar con ustedes.",
       close: "Cerrar", prev: "Anterior", next: "Siguiente", watch_label: "Ver video"
     },
@@ -23,7 +23,7 @@
       work_h2: "Some of our work", h_long: "Long videos", tab_long: "Long videos", tab_short: "Shorts",
       cta_h2: "Got a project?", cta_p: "Message us on whichever is easiest for you.",
       write: "Write", open_profile: "Open profile", copy: "Copy username", copied: "Discord username copied", watch: "Watch on YouTube ↗",
-      foot_l: "© 2026", foot_r: "Videos belong to their respective creators.",
+      foot_l: "© 2026",
       wa_msg: "Hi, I saw your portfolio and I'm interested in working with you.",
       close: "Close", prev: "Previous", next: "Next", watch_label: "Watch video"
     }
@@ -44,7 +44,7 @@
 
   function card(v) {
     return `<button class="card ${v.format}" data-idx="${V.indexOf(v)}" aria-label="${v.title}">
-      <span class="thumb"><img src="${v.poster}" alt="" loading="lazy" decoding="async"><span class="play">${PLAY}</span></span>
+      <span class="thumb"${v.ratio === "3/4" ? ' style="aspect-ratio:3/4"' : ""}><img src="${v.poster}" alt="" loading="lazy" decoding="async"><span class="play">${PLAY}</span></span>
       <span class="info"><span class="tag">${loc(v.tag)}</span><span class="ttl">${v.title}</span></span>
     </button>`;
   }
@@ -63,6 +63,8 @@
     const showShort = Sh.length && (!S.tabs || tab === "short" || tab === null);
     $("#grid-long").innerHTML = showLong ? L.map(card).join("") : "";
     $("#grid-short").innerHTML = showShort ? Sh.map(card).join("") : "";
+    $("#grid-long").dataset.n = showLong ? L.length : 0;
+    $("#grid-short").dataset.n = showShort ? Sh.length : 0;
     $("#g-long").hidden = !showLong;
     $("#g-short").hidden = !showShort;
     // los títulos de grupo solo se muestran si hay largos y shorts apilados (sin pestañas)
