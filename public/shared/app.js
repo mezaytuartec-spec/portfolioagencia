@@ -45,48 +45,58 @@
     return out;
   }
   const ratioOf = v => v.ratio || (v.format === "long" ? "16/9" : "9/16");
-  const num = v => { const [w, h] = ratioOf(v).split("/").map(Number); return w / h; };
-  const GAP = 32;
+  const natural = v => { const [w, h] = ratioOf(v).split("/").map(Number); return w / h; };
+  const GAP = 14;
 
-  function card(v, style) {
-    const r = ratioOf(v);
-    const label = (v.format === "long" ? "LONG" : "SHORT") + " · " + r.replace("/", ":");
-    return `<button class="card" data-idx="${V.indexOf(v)}" style="${style}" aria-label="${v.title}">
-      <span class="thumb" style="aspect-ratio:${r}"><img src="${v.poster}" alt="" decoding="async"><span class="play">${PLAY}</span></span>
-      <span class="info"><span class="meta"><span class="ttl">${v.title}</span><span class="tag">${loc(v.tag)}</span></span><span class="fmt">${label}</span></span>
+  /* En la grilla los videos se recortan un poco (largos ~7:5, shorts cuadrados) para que todo encaje
+     sin huecos. Al tocar uno se abre el video completo, en su formato real. */
+  const weight = v => Math.min(1.4, Math.max(1, natural(v)));
+
+  function card(v, w, h) {
+    return `<button class="card" data-idx="${V.indexOf(v)}" style="${h ? "height:" + h + "px;" : ""}flex:${w} 1 0" aria-label="${v.title}">
+      <img src="${v.poster}" alt="" decoding="async" style="object-position:50% ${natural(v) < 1 ? 25 : 50}%">
+      <span class="play">${PLAY}</span>
+      <span class="info"><span class="ttl">${v.title}</span><span class="tag">${loc(v.tag)}</span></span>
     </button>`;
   }
 
-  /* Filas justificadas (como una galería): en cada fila todos los videos tienen la misma altura
-     y el ancho de cada uno es proporcional a su formato, así llenan la fila sin huecos.
-     La última fila, si queda corta, no se estira: se centra con esa misma altura. */
+  /* Reparte los videos en filas que llenan todo el ancho: busca la combinación en la que
+     la altura de cada fila se parezca más a la deseada (ningún hueco, ninguna fila suelta). */
+  function plan(items, W) {
+    const n = items.length, w = items.map(weight), Ht = W * 0.38;
+    const best = [0], from = [];
+    for (let i = 1; i <= n; i++) {
+      best[i] = Infinity;
+      for (let k = 1; k <= 4 && k <= i; k++) {
+        if (k === 1 && n > 1) continue;
+        const j = i - k;
+        if (best[j] === Infinity) continue;
+        const sum = w.slice(j, i).reduce((a, b) => a + b, 0);
+        const h = (W - GAP * (k - 1)) / sum;
+        const cost = best[j] + (h - Ht) * (h - Ht);
+        if (cost < best[i]) { best[i] = cost; from[i] = j; }
+      }
+    }
+    const rows = [];
+    for (let i = n; i > 0; i = from[i]) {
+      const j = from[i], sum = w.slice(j, i).reduce((a, b) => a + b, 0);
+      rows.unshift({ items: items.slice(j, i), w: w.slice(j, i), h: Math.round((W - GAP * (i - j - 1)) / sum) });
+    }
+    return rows;
+  }
+
   let visible = V, lastW = 0;
   function renderWork() {
-    visible = mixed();
-    const g = $("#grid");
-    const W = g.clientWidth;
+    const L = V.filter(v => v.format === "long"), Sh = V.filter(v => v.format !== "long"), mix = [];
+    while (L.length || Sh.length) { if (L.length) mix.push(L.shift()); if (Sh.length) mix.push(Sh.shift()); }
+    const g = $("#grid"), W = g.clientWidth;
     lastW = W;
-    const rows = [];
-    if (W < 640) {
-      visible.forEach(v => rows.push({ items: [v], mode: "stack" }));
-    } else {
-      const target = W * 0.45;
-      let cur = [], sum = 0;
-      for (const v of visible) {
-        cur.push(v); sum += num(v);
-        if ((W - GAP * (cur.length - 1)) / sum <= target) {
-          // en las filas impares se invierte el orden para que el largo alterne de lado
-          rows.push({ items: rows.length % 2 ? cur.reverse() : cur, mode: "fit" }); cur = []; sum = 0;
-        }
-      }
-      if (cur.length) rows.push({ items: cur, mode: "short", h: target });
-    }
-    g.innerHTML = rows.map(row => `<div class="row">` + row.items.map(v => {
-      const r = num(v);
-      if (row.mode === "fit") return card(v, `flex:${r} 1 0`);
-      if (row.mode === "short") return card(v, `flex:none;width:${Math.round(r * row.h)}px`);
-      return card(v, `flex:none;width:${r >= 1 ? 100 : 82}%`);
-    }).join("") + `</div>`).join("");
+    let rows;
+    if (W < 640) {     // celular: uno por fila, a todo el ancho
+      rows = mix.map(v => ({ items: [v], w: [1], h: Math.round(W / (v.format === "long" ? 1.3 : 0.85)) }));
+    } else rows = plan(mix, W);
+    visible = rows.flatMap(r => r.items);
+    g.innerHTML = rows.map(r => `<div class="row" style="height:${r.h}px">` + r.items.map((v, i) => card(v, r.w[i])).join("") + `</div>`).join("");
   }
   let rz;
   new ResizeObserver(() => {
