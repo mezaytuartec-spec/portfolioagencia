@@ -45,22 +45,54 @@
     return out;
   }
   const ratioOf = v => v.ratio || (v.format === "long" ? "16/9" : "9/16");
+  const num = v => { const [w, h] = ratioOf(v).split("/").map(Number); return w / h; };
+  const GAP = 28;
 
-  function card(v) {
-    const r = ratioOf(v), [w, h] = r.split("/").map(Number);
-    return `<button class="card ${w >= h ? "h" : "v"}" data-idx="${V.indexOf(v)}" aria-label="${v.title}">
-      <span class="tile"><span class="thumb" style="aspect-ratio:${r}"><img src="${v.poster}" alt="" decoding="async"><span class="play">${PLAY}</span></span></span>
-      <span class="info"><span class="tag">${loc(v.tag)}</span><span class="ttl">${v.title}</span></span>
+  function card(v, style) {
+    const r = ratioOf(v);
+    const label = (v.format === "long" ? "LONG" : "SHORT") + " · " + r.replace("/", ":");
+    return `<button class="card" data-idx="${V.indexOf(v)}" style="${style}" aria-label="${v.title}">
+      <span class="thumb" style="aspect-ratio:${r}"><img src="${v.poster}" alt="" decoding="async"><span class="play">${PLAY}</span></span>
+      <span class="info"><span class="meta"><span class="ttl">${v.title}</span><span class="tag">${loc(v.tag)}</span></span><span class="fmt">${label}</span></span>
     </button>`;
   }
 
-  let visible = V;
+  /* Filas justificadas (como una galería): en cada fila todos los videos tienen la misma altura
+     y el ancho de cada uno es proporcional a su formato, así llenan la fila sin huecos.
+     La última fila, si queda corta, no se estira: se centra con esa misma altura. */
+  let visible = V, lastW = 0;
   function renderWork() {
     visible = mixed();
     const g = $("#grid");
-    g.dataset.n = visible.length;
-    g.innerHTML = visible.map(card).join("");
+    const W = g.clientWidth;
+    lastW = W;
+    const rows = [];
+    if (W < 640) {
+      visible.forEach(v => rows.push({ items: [v], mode: "stack" }));
+    } else {
+      const target = W * 0.42;
+      let cur = [], sum = 0;
+      for (const v of visible) {
+        cur.push(v); sum += num(v);
+        if ((W - GAP * (cur.length - 1)) / sum <= target) {
+          // en las filas impares se invierte el orden para que el largo alterne de lado
+          rows.push({ items: rows.length % 2 ? cur.reverse() : cur, mode: "fit" }); cur = []; sum = 0;
+        }
+      }
+      if (cur.length) rows.push({ items: cur, mode: "short", h: target });
+    }
+    g.innerHTML = rows.map(row => `<div class="row">` + row.items.map(v => {
+      const r = num(v);
+      if (row.mode === "fit") return card(v, `flex:${r} 1 0`);
+      if (row.mode === "short") return card(v, `flex:none;width:${Math.round(r * row.h)}px`);
+      return card(v, `flex:none;width:${r >= 1 ? 100 : 82}%`);
+    }).join("") + `</div>`).join("");
   }
+  let rz;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(() => { if (hasWork && Math.abs($("#grid").clientWidth - lastW) > 1) renderWork(); });
+  }).observe($("#grid"));
 
   document.addEventListener("click", e => {
     const c = e.target.closest(".card");
