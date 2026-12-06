@@ -46,7 +46,7 @@
   }
   const ratioOf = v => v.ratio || (v.format === "long" ? "16/9" : "9/16");
   const num = v => { const [w, h] = ratioOf(v).split("/").map(Number); return w / h; };
-  const GAP = 28;
+  const GAP = 32;
 
   function card(v, style) {
     const r = ratioOf(v);
@@ -70,7 +70,7 @@
     if (W < 640) {
       visible.forEach(v => rows.push({ items: [v], mode: "stack" }));
     } else {
-      const target = W * 0.42;
+      const target = W * 0.45;
       let cur = [], sum = 0;
       for (const v of visible) {
         cur.push(v); sum += num(v);
