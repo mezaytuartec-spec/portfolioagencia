@@ -2,7 +2,8 @@
 //  CONFIGURACIÓN DE TODAS LAS PÁGINAS
 //  Para cambiar textos, agregar o quitar videos: editá este archivo y corré
 //      node build.mjs
-//  Cada página vive en /<slug> y NO tiene ningún link hacia las otras.
+//  Cada especialidad vive en /<slug> y NO tiene ningún link hacia las otras.
+//  Solo la raíz (/) muestra todas juntas y linkea a cada una desde el pie.
 // =====================================================================
 
 export const contact = {
@@ -25,16 +26,16 @@ const t = (es, en) => ({ es, en });
 // =====================================================================
 export const pages = [
 
-  /* ------------------------------ RAÍZ (sin trabajos) ------------------------------ */
+  /* ------------------------------ RAÍZ: portfolio general con todas las especialidades ------------------------------ */
   {
     slug: "",
-    title: "Agencia de edición de video",
-    desc: "Agencia de edición de video.",
-    tabs: false,
+    home: true,                     // arma sola las secciones con los videos de todas las demás páginas
+    title: "Edición de video",
+    desc: "Edición de video: gaming, cinematic, podcasts, videos con IA, shorts y contenido para redes.",
     videos: [],
     copy: {
-      es: { eyebrow: "", h1: "Agencia de edición de video", sub: "Escríbenos y cuéntanos qué necesitas." },
-      en: { eyebrow: "", h1: "Video editing agency", sub: "Message us and tell us what you need." }
+      es: { eyebrow: "", h1: "Edición de video para creadores y marcas", sub: "Gaming, cinematic, podcasts, videos con IA y shorts. Acá hay ejemplos de cada uno." },
+      en: { eyebrow: "", h1: "Video editing for creators and brands", sub: "Gaming, cinematic, podcasts, AI videos and shorts. Here are examples of each." }
     }
   },
 
@@ -43,7 +44,6 @@ export const pages = [
     slug: "gaming",
     title: "Edición de videos de gaming",
     desc: "Edición de videos largos y shorts de Minecraft, Roblox y otros juegos.",
-    tabs: true,                     // pestañas "Largos" / "Shorts"
     videos: [
       // shorts
       yt("xmTWqLA6zYg", "Why Royal Pear picked ME", "Minecraft"),
@@ -74,7 +74,6 @@ export const pages = [
     slug: "cinematic",
     title: "Edición cinematográfica y documental",
     desc: "Shorts cinematográficos y documentales editados con cuidado en color, música y sonido.",
-    tabs: false,
     videos: [
       local("gus-superman-cinematic", "Superman", "Cinematic"),
       local("gus-senna-winner", "Ayrton Senna", "Cinematic"),
@@ -100,7 +99,6 @@ export const pages = [
     slug: "podcast",
     title: "Edición de podcasts y entrevistas",
     desc: "Clips verticales de podcasts y entrevistas, y edición del video completo.",
-    tabs: false,
     videos: [
       yt("9_B_wdwP7jE", "Podcast clip 1", t("Clip", "Clip")),
       yt("xXy_QthHB48", "Podcast clip 2", t("Clip", "Clip")),
@@ -126,7 +124,6 @@ export const pages = [
     slug: "ia",
     title: "Videos hechos con IA",
     desc: "Historias y videos cortos con imágenes y clips generados con inteligencia artificial.",
-    tabs: false,
     videos: [
       yt("22aqE1Cfpm8", "Historia narrada", t("Historia", "Story")),
       yt("BmRZAwKqXhk", "Video con subtítulos", t("Historia", "Story")),
@@ -151,7 +148,6 @@ export const pages = [
     slug: "shorts",
     title: "Edición de shorts y contenido para redes",
     desc: "Motion graphics, reels de lifestyle, videos de comentario y montajes en formato vertical.",
-    tabs: false,
     videos: [
       local("sacchis-motion-graphics", "Motion graphics 1", "Motion graphics"),
       yt("AWWqIm_R6nw", "Motion graphics 2", "Motion graphics"),

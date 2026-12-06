@@ -1,15 +1,15 @@
 # Portfolio agencia de edición
 
-Una web por especialidad, cada una en su propia ruta y sin links hacia las demás:
+Una web por especialidad, cada una en su propia ruta y sin links hacia las demás. La raíz es la versión general, para cuando alguien pide un editor sin especificar:
 
 | Ruta | Contenido |
 |---|---|
-| `/gaming` | Gaming (pestañas Largos / Shorts) |
+| `/gaming` | Gaming |
 | `/cinematic` | Cinematic y documental |
 | `/podcast` | Podcast y entrevistas |
 | `/ia` | Videos hechos con IA |
 | `/shorts` | Shorts y redes (motion graphics, lifestyle, comentario, montaje) |
-| `/` | Página neutra con solo el contacto |
+| `/` | Portfolio general: todas las especialidades ordenadas por sección, y en el pie los links a cada una (es la única página que linkea a las demás) |
 
 Todas llevan `noindex` y `robots.txt` bloquea buscadores: solo se entra con el link directo.
 
