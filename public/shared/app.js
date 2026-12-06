@@ -13,7 +13,7 @@
       nav_cta: "Escríbenos", btn_work: "Ver trabajos", btn_contact: "Contactar",
       work_h2: "Algunos trabajos", h_long: "Videos largos", tab_long: "Largos", tab_short: "Shorts",
       cta_h2: "¿Tienes un proyecto?", cta_p: "Escríbenos por el medio que te quede más cómodo.",
-      write: "Escribir", open_profile: "Abrir perfil", copy: "Copiar usuario", copied: "Usuario de Discord copiado", watch: "Ver en YouTube ↗",
+      write: "Escribir", open_profile: "Abrir perfil", copy: "Copiar usuario", copied: "Usuario de Discord copiado",
       foot_l: "© 2026",
       wa_msg: "Hola, vi tu portfolio y me interesa trabajar con ustedes.",
       close: "Cerrar", prev: "Anterior", next: "Siguiente", watch_label: "Ver video"
@@ -22,7 +22,7 @@
       nav_cta: "Message us", btn_work: "See our work", btn_contact: "Get in touch",
       work_h2: "Some of our work", h_long: "Long videos", tab_long: "Long videos", tab_short: "Shorts",
       cta_h2: "Got a project?", cta_p: "Message us on whichever is easiest for you.",
-      write: "Write", open_profile: "Open profile", copy: "Copy username", copied: "Discord username copied", watch: "Watch on YouTube ↗",
+      write: "Write", open_profile: "Open profile", copy: "Copy username", copied: "Discord username copied",
       foot_l: "© 2026",
       wa_msg: "Hi, I saw your portfolio and I'm interested in working with you.",
       close: "Close", prev: "Previous", next: "Next", watch_label: "Watch video"
@@ -101,9 +101,6 @@
       : `<video src="${v.src}" poster="${v.poster}" controls autoplay playsinline></video>`;
     $("#m-t").textContent = v.title;
     $("#m-c").textContent = `${loc(v.tag)} · ${cur + 1} / ${list.length}`;
-    const yt = $("#m-yt");
-    yt.hidden = !v.yt;
-    if (v.yt) { yt.href = `https://www.youtube.com/watch?v=${v.yt}`; yt.textContent = txt("watch"); }
   }
   function closeModal() {
     modal.classList.remove("open");
