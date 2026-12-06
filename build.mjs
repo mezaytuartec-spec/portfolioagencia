@@ -15,7 +15,7 @@ for (const p of pages) {
   const base = p.slug ? `/${p.slug}/` : "/";
   // rutas de los archivos de cada página -> absolutas, para que funcionen con y sin "/" final
   const abs = v => ({ ...v, poster: base + v.poster, ...(v.src ? { src: base + v.src } : {}) });
-  const site = { slug: p.slug, tabs: p.tabs, hero: p.hero, copy: p.copy, contact, videos: p.videos.map(abs) };
+  const site = { slug: p.slug, tabs: p.tabs, copy: p.copy, contact, videos: p.videos.map(abs) };
   const html = tpl
     .replaceAll("{{TITLE}}", esc(p.title))
     .replaceAll("{{DESC}}", esc(p.desc))

@@ -12,7 +12,6 @@
     es: {
       nav_cta: "Escríbenos", btn_work: "Ver trabajos", btn_contact: "Contactar",
       work_h2: "Algunos trabajos", h_long: "Videos largos", tab_long: "Largos", tab_short: "Shorts",
-      points_h: "Qué hacemos",
       cta_h2: "¿Tienes un proyecto?", cta_p: "Escríbenos por el medio que te quede más cómodo.",
       write: "Escribir", open_profile: "Abrir perfil", copy: "Copiar usuario", copied: "Usuario de Discord copiado", watch: "Ver en YouTube ↗",
       foot_l: "© 2026", foot_r: "Los videos pertenecen a sus respectivos creadores.",
@@ -22,7 +21,6 @@
     en: {
       nav_cta: "Message us", btn_work: "See our work", btn_contact: "Get in touch",
       work_h2: "Some of our work", h_long: "Long videos", tab_long: "Long videos", tab_short: "Shorts",
-      points_h: "What we do",
       cta_h2: "Got a project?", cta_p: "Message us on whichever is easiest for you.",
       write: "Write", open_profile: "Open profile", copy: "Copy username", copied: "Discord username copied", watch: "Watch on YouTube ↗",
       foot_l: "© 2026", foot_r: "Videos belong to their respective creators.",
@@ -74,25 +72,9 @@
     visible = [...(showLong ? L : []), ...(showShort ? Sh : [])];
   }
 
-  function renderHero() {
-    const sc = $("#showcase");
-    const cls = ["l", "c", "r"];
-    // el del medio es el 2.º de la lista configurada; los costados el 1.º y el 3.º
-    sc.innerHTML = (S.hero || []).slice(0, 3).map((i, n) => {
-      const v = V[i];
-      return `<button class="sc ${cls[n]}" data-hero="${i}" aria-label="${txt("watch_label")}"><img src="${v.poster}" alt="" width="405" height="720"><span class="play">${PLAY}</span></button>`;
-    }).join("");
-  }
-
-  function renderPoints() {
-    $("#points-list").innerHTML = (S.copy[lang].points || []).map(p => `<div class="point"><h3>${p.t}</h3><p>${p.p}</p></div>`).join("");
-  }
-
   document.addEventListener("click", e => {
     const tb = e.target.closest("[data-tab]");
     if (tb) { tab = tb.dataset.tab; return renderWork(); }
-    const h = e.target.closest("[data-hero]");
-    if (h) return openModal(V, +h.dataset.hero);
     const c = e.target.closest(".card");
     if (c) openModal(visible, visible.indexOf(V[+c.dataset.idx]));
   });
@@ -156,7 +138,7 @@
     $("#dc-label").textContent = C.discordUser;
     $("#ml").href = `mailto:${C.email}`;
     $("#ml-label").textContent = C.email;
-    if (hasWork) { renderWork(); renderHero(); renderPoints(); }
+    if (hasWork) { renderWork(); }
   }
   $("#lang").addEventListener("click", () => {
     lang = lang === "es" ? "en" : "es";
@@ -166,7 +148,7 @@
 
   /* página sin trabajos (raíz): solo contacto */
   if (!hasWork) {
-    $("#work").hidden = true; $("#points").hidden = true;
+    $("#work").hidden = true;
     $("#hero").classList.add("no-work");
     document.body.classList.add("contact-only");
     $(".cta-row .btn").hidden = true;

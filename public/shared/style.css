@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- hero ---------- */
-.hero { padding: calc(var(--nav-h) + 56px) 0 0; text-align: center; }
+.hero { padding: calc(var(--nav-h) + 56px) 0 0; padding-bottom: 8px; text-align: center; }
 .hero-logo { width: 72px; height: 72px; margin: 0 auto 22px; border-radius: 19px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 6px 20px rgba(0, 0, 0, .12); }
 .hero-logo img { width: 100%; height: 100%; border-radius: inherit; }
 .eyebrow { font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; color: var(--tx); min-height: 1em; }
@@ -53,13 +53,6 @@ h1 { font-size: clamp(38px, 6.6vw, 80px); font-weight: 600; line-height: 1.06; l
 .hero.no-work .cta-row { display: none; }
 .hero.no-work { padding-bottom: 20px; }
 
-.showcase { position: relative; width: min(1100px, 100% - 32px); height: clamp(330px, 52vw, 600px); margin: 56px auto 0; background: var(--alt); border-radius: 32px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 2.4vw, 28px); padding-top: 44px; }
-.showcase:empty { display: none; }
-.sc { position: relative; flex: none; display: block; overflow: hidden; border-radius: 22px 22px 0 0; background: #e8e8ed; box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .45); width: clamp(120px, 22vw, 250px); aspect-ratio: 9 / 16; }
-.sc.c { width: clamp(150px, 27vw, 310px); }
-.sc.l, .sc.r { transform: translateY(46px); }
-.sc img { width: 100%; height: 100%; object-fit: cover; }
-.sc .play { bottom: auto; top: 12px; right: 12px; }
 
 /* ---------- trabajo ---------- */
 .section { padding: clamp(70px, 10vw, 120px) 0 0; }
@@ -95,11 +88,6 @@ h2 { font-size: clamp(32px, 4.8vw, 56px); font-weight: 600; letter-spacing: -.03
 .card.long .ttl { font-size: 17px; }
 
 /* ---------- qué hacemos ---------- */
-.points { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 36px; border-top: 1px solid var(--line); }
-.point { padding: 26px 28px 6px 0; }
-.point + .point { padding-left: 28px; border-left: 1px solid var(--line); }
-.point h3 { font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
-.point p { margin-top: 8px; color: var(--mu); font-size: 17px; line-height: 1.4; }
 
 /* ---------- contacto ---------- */
 .contact { padding: clamp(80px, 11vw, 140px) 0; background: var(--alt); margin-top: clamp(80px, 11vw, 140px); text-align: center; }
@@ -154,9 +142,6 @@ footer img { width: 24px; height: 24px; border-radius: 6px; }
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
   .channels { grid-template-columns: 1fr; }
-  .points { grid-template-columns: 1fr; }
-  .point, .point + .point { padding: 22px 0 6px; border-left: 0; }
-  .point + .point { border-top: 1px solid var(--line); margin-top: 14px; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 36px); }
