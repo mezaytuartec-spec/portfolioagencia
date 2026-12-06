@@ -44,7 +44,7 @@
 
   function card(v) {
     return `<button class="card ${v.format}" data-idx="${V.indexOf(v)}" aria-label="${v.title}">
-      <span class="thumb"${v.ratio === "3/4" ? ' style="aspect-ratio:3/4"' : ""}><img src="${v.poster}" alt="" loading="lazy" decoding="async"><span class="play">${PLAY}</span></span>
+      <span class="thumb"${v.ratio === "3/4" ? ' style="aspect-ratio:3/4"' : ""}><img src="${v.poster}" alt="" decoding="async"><span class="play">${PLAY}</span></span>
       <span class="info"><span class="tag">${loc(v.tag)}</span><span class="ttl">${v.title}</span></span>
     </button>`;
   }
