@@ -35,48 +35,34 @@
 
   const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   const hasWork = V.length > 0;
-  let tab = "long";            // pestaña activa (solo si S.tabs)
   let list = [], cur = -1, lastFocus = null;
 
   /* ------------------------------------------------------------- trabajo */
-  const longs = () => V.filter(v => v.format === "long");
-  const shorts = () => V.filter(v => v.format === "short");
+  // largos y shorts mezclados en una sola grilla: uno de cada, alternando
+  function mixed() {
+    const L = V.filter(v => v.format === "long"), Sh = V.filter(v => v.format !== "long"), out = [];
+    while (L.length || Sh.length) { if (L.length) out.push(L.shift()); if (Sh.length) out.push(Sh.shift()); }
+    return out;
+  }
+  const ratioOf = v => v.ratio || (v.format === "long" ? "16/9" : "9/16");
 
   function card(v) {
-    return `<button class="card ${v.format}" data-idx="${V.indexOf(v)}" aria-label="${v.title}">
-      <span class="thumb"${v.ratio === "3/4" ? ' style="aspect-ratio:3/4"' : ""}><img src="${v.poster}" alt="" decoding="async"><span class="play">${PLAY}</span></span>
+    const r = ratioOf(v), [w, h] = r.split("/").map(Number);
+    return `<button class="card ${w >= h ? "h" : "v"}" data-idx="${V.indexOf(v)}" aria-label="${v.title}">
+      <span class="tile"><span class="thumb" style="aspect-ratio:${r}"><img src="${v.poster}" alt="" decoding="async"><span class="play">${PLAY}</span></span></span>
       <span class="info"><span class="tag">${loc(v.tag)}</span><span class="ttl">${v.title}</span></span>
     </button>`;
   }
 
   let visible = V;
   function renderWork() {
-    const L = longs(), Sh = shorts();
-    const seg = $("#seg");
-    if (S.tabs && L.length && Sh.length) {
-      seg.innerHTML =
-        `<button role="tab" class="${tab === "long" ? "on" : ""}" data-tab="long">${txt("tab_long")}<small>${L.length}</small></button>` +
-        `<button role="tab" class="${tab === "short" ? "on" : ""}" data-tab="short">${txt("tab_short")}<small>${Sh.length}</small></button>`;
-    } else { seg.innerHTML = ""; tab = null; }
-
-    const showLong = L.length && (!S.tabs || tab === "long" || tab === null);
-    const showShort = Sh.length && (!S.tabs || tab === "short" || tab === null);
-    $("#grid-long").innerHTML = showLong ? L.map(card).join("") : "";
-    $("#grid-short").innerHTML = showShort ? Sh.map(card).join("") : "";
-    $("#grid-long").dataset.n = showLong ? L.length : 0;
-    $("#grid-short").dataset.n = showShort ? Sh.length : 0;
-    $("#g-long").hidden = !showLong;
-    $("#g-short").hidden = !showShort;
-    // los títulos de grupo solo se muestran si hay largos y shorts apilados (sin pestañas)
-    const stacked = !S.tabs && L.length && Sh.length;
-    $("#g-long").classList.toggle("nohead", !stacked);
-    $("#g-short").classList.toggle("nohead", !stacked);
-    visible = [...(showLong ? L : []), ...(showShort ? Sh : [])];
+    visible = mixed();
+    const g = $("#grid");
+    g.dataset.n = visible.length;
+    g.innerHTML = visible.map(card).join("");
   }
 
   document.addEventListener("click", e => {
-    const tb = e.target.closest("[data-tab]");
-    if (tb) { tab = tb.dataset.tab; return renderWork(); }
     const c = e.target.closest(".card");
     if (c) openModal(visible, visible.indexOf(V[+c.dataset.idx]));
   });
