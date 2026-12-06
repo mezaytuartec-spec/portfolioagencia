@@ -63,22 +63,25 @@ h2 { font-size: clamp(32px, 4.8vw, 56px); font-weight: 600; letter-spacing: -.03
 
 .sec-head { text-align: center; }
 
-/* mosaico: filas que llenan todo el ancho, sin huecos. app.js calcula las alturas y anchos */
-#work .wrap { width: min(1620px, 100% - 6vw); }
-.grid { display: flex; flex-direction: column; gap: 14px; margin: 48px auto 0; }
-.row { display: flex; gap: 14px; }
+/* trabajos: dos columnas con aire, título abajo a la izquierda y formato a la derecha */
+#work .wrap { width: min(1620px, 100% - 8vw); }
+.grid { display: flex; gap: 36px; align-items: flex-start; margin: 56px auto 0; }
+.col { display: flex; flex-direction: column; gap: clamp(52px, 5vw, 96px); min-width: 0; width: 100%; }
+.grid.flat { flex-wrap: wrap; justify-content: center; gap: clamp(52px, 5vw, 96px) 36px; }
+.col:nth-child(2) { margin-top: clamp(40px, 6vw, 110px); }
 
-.card { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: clamp(16px, 1.5vw, 26px); background: #e8e8ed; text-align: left; color: #fff; }
-.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.card:hover img { transform: scale(1.04); }
-.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .62) 0, rgba(0, 0, 0, 0) 38%); pointer-events: none; }
-.fmt { position: absolute; z-index: 2; top: clamp(10px, 1.1vw, 18px); left: clamp(10px, 1.1vw, 18px); padding: 5px 11px; border-radius: 99px; background: rgba(0, 0, 0, .5); color: #fff; font-size: clamp(11px, .85vw, 14px); font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
-.play { position: absolute; z-index: 2; top: 50%; left: 50%; width: clamp(48px, 4vw, 68px); height: clamp(48px, 4vw, 68px); margin: calc(clamp(48px, 4vw, 68px) / -2) 0 0 calc(clamp(48px, 4vw, 68px) / -2); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .88); color: var(--tx); box-shadow: 0 4px 16px rgba(0, 0, 0, .3); transition: transform .25s; }
+.card { display: block; width: 100%; text-align: left; color: var(--tx); }
+.thumb { display: block; position: relative; overflow: hidden; width: 100%; border-radius: clamp(18px, 1.6vw, 28px); background: #e8e8ed; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.card:hover .thumb img { transform: scale(1.03); }
+.play { position: absolute; z-index: 2; right: clamp(12px, 1.2vw, 22px); bottom: clamp(12px, 1.2vw, 22px); width: clamp(42px, 3.6vw, 62px); height: clamp(42px, 3.6vw, 62px); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--tx); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); transition: transform .25s; }
 .card:hover .play { transform: scale(1.08); }
 .play svg { width: 38%; height: 38%; margin-left: 2px; }
-.info { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: block; padding: clamp(14px, 1.5vw, 26px); }
-.ttl { display: block; font-size: clamp(16px, 1.4vw, 24px); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
-.tag { display: block; margin-top: 3px; font-size: clamp(12px, .95vw, 16px); color: rgba(255, 255, 255, .8); }
+.info { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: clamp(16px, 1.4vw, 24px) 2px 0; }
+.meta { display: block; min-width: 0; }
+.ttl { display: block; font-size: clamp(19px, 1.5vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.tag { display: block; margin-top: 4px; font-size: clamp(14px, 1.1vw, 18px); color: var(--mu); }
+.fmt { flex: none; margin-top: 6px; font-size: clamp(12px, .9vw, 15px); font-weight: 600; letter-spacing: .02em; color: var(--mu); white-space: nowrap; }
 
 /* ---------- qué hacemos ---------- */
 
